@@ -2,14 +2,21 @@
   "name": "delivery-baiano-e8",
   "version": "1.0.0",
   "description": "",
+<<<<<<< HEAD
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
+=======
+  "homepage": "https://github.com/AngelZ5/delivery-baiano-e8#readme",
+  "bugs": {
+    "url": "https://github.com/AngelZ5/delivery-baiano-e8/issues"
+>>>>>>> c71219cfca2b0bcdd0bb3b0a76fbbd409d2eaaaa
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/AngelZ5/delivery-baiano-e8.git"
   },
+<<<<<<< HEAD
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -18,4 +25,12 @@
     "url": "https://github.com/AngelZ5/delivery-baiano-e8/issues"
   },
   "homepage": "https://github.com/AngelZ5/delivery-baiano-e8#readme"
+=======
+  "author": "AngelZ5, Enzoalbertoamparoferreira, dalvitoria",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+>>>>>>> c71219cfca2b0bcdd0bb3b0a76fbbd409d2eaaaa
 }
