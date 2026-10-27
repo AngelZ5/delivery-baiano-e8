@@ -1,0 +1,19 @@
+{
+  "name": "delivery-baiano-e8",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AngelZ5/delivery-baiano-e8.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/AngelZ5/delivery-baiano-e8/issues"
+  },
+  "homepage": "https://github.com/AngelZ5/delivery-baiano-e8#readme"
+}
