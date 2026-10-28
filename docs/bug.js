@@ -28,7 +28,8 @@ for (let i = 0; i < itens.length; i++) {
 }
 
 // 2. Taxa de entrega do bairro
-let taxaEntrega = 0;
+//@AngelZ5: A variável taxaEntrega estava definida como 0 foi alterada para 600
+let taxaEntrega = 600;
 if (bairro === "Rio Vermelho") {
   taxaEntrega = 500;
 } else if (bairro === "Barra") {
