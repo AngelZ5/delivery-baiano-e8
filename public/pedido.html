@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery ju - Fazer Pedido</title>
+</head>
+<body>
+    <header>
+        <h1>Fazer pedido</h1>
+        <nav>
+            <ul>
+            <a>
+        </li><a href="index.html">Voltar pro cardápio</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <form action="/pedidos" method="post">
+            <fieldset>
+                <legend> Seu dados</legend>
+                <p>
+                    <label for="nome">Nome</label>
+                    <input type="text" id="nome" name ="nome" required>
+                </p>
+                <p>
+                    <label for="telefone">Telefone</label>
+                    <input type="tel" id="telefone" name="telefone" required>
+                </p>
+            </fieldset>
+            <fieldset>
+                <legend>Entrega</legend>
+                <p>
+                    <label for="bairro">Bairros</label>
+                    <select id="bairro" name="bairro" required>
+                        <option value="">Escolha o bairro</option>
+                        <option value="rio-vermelho">Rio Vermelho (taxa R$ 5,00)</option>
+                        <option value="barra">Barra (taxa R$ 6,00)</option>
+                        <option value="pituba">Pituba (taxa de R$ 7,00)</option>
+                        <option value="Itapuã">Itapuã (taxa de R$ 9,00)</option>
+                    </select>
+                </p>
+            </fieldset>
+        </form>
+    </main>
+    <footer></footer>
+</body>
+</html>
