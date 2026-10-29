@@ -50,8 +50,9 @@ if (cupom === "PRIMEIRA10") {
 const total = subtotal - desconto + taxaEntrega;
 
 // 5. Pedido mínimo
+//@enzo: O erro encontrado foi que se o pedido fosse igual ao pedido minimo, ele não seria aceito agora ele pode ser aceito mesmo com o pedido minimo que é 30,00.
 let aceito = false;
-if (subtotal > PEDIDO_MINIMO) {
+if (subtotal >= PEDIDO_MINIMO) {
   aceito = true;
 }
 
