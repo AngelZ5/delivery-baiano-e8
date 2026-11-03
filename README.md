@@ -8,6 +8,6 @@ pedido, a cozinha atualiza o status e a administradora cuida do cardápio.
 |Enzo Alberto Amparo Ferreira |@enzoalbertoamparoferreira |
 |Dalva Vitoria Gomes | @dalvitoria
 ## Como rodar
-Precisa do Node.js 26. Ainda não há código: o projeto começa na Sprint 1.
+Precisa do Node.js 26.
 ## Situação
 Sprint 1 - Cardápio no ar. Scrum Master: (Angel Santana)
