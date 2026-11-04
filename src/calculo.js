@@ -1,6 +1,18 @@
-const reais = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+// src/calculo.js - o total de um pedido do delivery
+// Dinheiro sempre em centavos inteiros. R$ só na hora de mostrar.
+const reais = new Intl.NumberFormat("pt-BR", {
+  style: "currency",
+  currency: "BRL",
+});
 
-const PRATOS = ["Acarajé", "Abará", "Moqueca de peixe", "Bobó de camarão", "Vatapá", "Cocada"];
+const PRATOS = [
+  "Acarajé",
+  "Abará",
+  "Moqueca de peixe",
+  "Bobó de camarão",
+  "Vatapá",
+  "Cocada",
+];
 const PRECOS = [1200, 1000, 4200, 3800, 1500, 600]; // centavos
 
 const PEDIDO_MINIMO = 3000;
@@ -58,7 +70,9 @@ for (let c = 0; c < QUANTIDADES.length; c++) {
     console.log("Recusado: pedidos só das 11h às 22h.");
   } else if (subtotal < PEDIDO_MINIMO) {
     const falta = PEDIDO_MINIMO - subtotal;
-    console.log(`Recusado: faltam ${reais.format(falta / 100)} para o mínimo de ${reais.format(PEDIDO_MINIMO / 100)}.`);
+    console.log(
+      `Recusado: faltam ${reais.format(falta / 100)} para o mínimo de ${reais.format(PEDIDO_MINIMO / 100)}.`,
+    );
   } else {
     const temDesconto = PRIMEIRA_COMPRA[c] && CUPONS[c] === "PRIMEIRA10";
     const desconto = temDesconto ? Math.round((subtotal * 10) / 100) : 0;
