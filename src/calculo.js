@@ -30,6 +30,22 @@ const palavra = totalItens === 1 ? "item" : "itens";
 console.log(`${totalItens} ${palavra}: ${reais.format(subtotal / 100)}`);
 
 // taxa de entrega: integrante 2
-let taxa = 600;
+
+// Taxa de entrega pelo bairro (0 = não entregamos lá)
+let taxa = 0;
+switch (bairro) {
+case "Rio Vermelho":
+taxa = 500;
+break;
+case "Barra":
+taxa = 600;
+break;
+case "Pituba":
+taxa = 700;
+break;
+case "Itapuã":
+taxa = 900;
+break;
+}
 
 // regras e total: integrante 3
