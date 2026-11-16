@@ -48,4 +48,23 @@ taxa = 900;
 break;
 }
 
-// regras e total: integrante 3
+// Regras: mínimo sobre os itens, antes do desconto; 22:00 em ponto já recusa
+if (taxa === 0) {
+console.log(`Recusado: não entregamos em ${bairro}.`);
+} else if (hora < 11 || hora >= 22) {
+console.log("Recusado: pedidos só das 11h às 22h.");
+} else if (subtotal < PEDIDO_MINIMO) {
+const falta = PEDIDO_MINIMO - subtotal;
+console.log(`Recusado: faltam ${reais.format(falta / 100)} para o valor mínimo
+${reais.format(PEDIDO_MINIMO / 100)}.`);
+} else {
+// Cupom PRIMEIRA10: 10% nos itens, só na primeira compra; a taxa não tem desconto
+const temDesconto = primeiraCompra && cupom === "PRIMEIRA10";
+const desconto = temDesconto ? Math.round((subtotal * 10) / 100) : 0;
+const total = subtotal - desconto + taxa;
+if (desconto > 0) {
+console.log(`Desconto: ${reais.format(-desconto / 100)}`);
+}
+console.log(`Taxa: ${reais.format(taxa / 100)}`);
+console.log(`Total: ${reais.format(total / 100)}`);
+}
