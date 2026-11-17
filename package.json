@@ -7,7 +7,7 @@
     "start": "node demo-pedido.js",
     "dev": "node --watch src/demo-pedido.js",
     "test": "node src/testar-regras.js && node src/testar-cardapio.js"
-},
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/AngelZ5/delivery-baiano-e8.git"
@@ -17,5 +17,8 @@
   "bugs": {
     "url": "https://github.com/AngelZ5/delivery-baiano-e8/issues"
   },
-  "homepage": "https://github.com/AngelZ5/delivery-baiano-e8#readme"
+  "homepage": "https://github.com/AngelZ5/delivery-baiano-e8#readme",
+  "dependencies": {
+    "dayjs": "^1.11.23"
+  }
 }
