@@ -29,21 +29,21 @@ console.assert(regras.dentroDoHorario(22) === false, "22h em ponto recusa");
 
 // Os 5 cenários do pedido. A conta de cada um foi feita no papel antes.
 const pedido1 = {
-  qtds: [2, 1, 0, 0, 0, 1],
+  itens: [2, 1, 0, 0, 0, 1],
   bairro: "Barra",
   hora: 12,
   primeiraCompra: false,
   cupom: "",
 };
 const pedido2 = {
-  qtds: [0, 0, 0, 0, 2, 0],
+  itens: [0, 0, 0, 0, 2, 0],
   bairro: "Rio Vermelho",
   hora: 19,
   primeiraCompra: true,
   cupom: "PRIMEIRA10",
 };
 const pedido3 = {
-  qtds: [1, 0, 0, 0, 0, 1],
+  itens: [1, 0, 0, 0, 0, 1],
   bairro: "Pituba",
   hora: 12,
   primeiraCompra: false,
