@@ -32,8 +32,6 @@ function calcularTaxa(bairro) {
       return 0;
   }
 }
-//Integrante 2
-
 // Cupom PRIMEIRA10: 10% nos itens, só na primeira compra
 function calcularDesconto(subtotal, cupom, primeiraCompra) {
   const valeCupom = cupom === "PRIMEIRA10" && primeiraCompra;
@@ -42,8 +40,7 @@ function calcularDesconto(subtotal, cupom, primeiraCompra) {
 // Pedidos das 11h às 22h; 22h em ponto já recusa
 function dentroDoHorario(hora) {
   return hora >= 11 && hora < 22;
-} // integrante 2
-
+}
 // Devolve o motivo da recusa, ou "" quando o pedido pode seguir
 function motivoDaRecusa(pedido) {
   if (calcularTaxa(pedido.bairro) === 0) {
