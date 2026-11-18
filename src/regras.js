@@ -2,7 +2,7 @@
 // Dinheiro sempre em centavos inteiros.
 // Nenhuma função daqui escreve na tela: recebe dados e devolve um resultado.
 // Os preços agora vêm do cardápio
-const { buscarProduto } = require("./dados/cardapio.js");
+import { buscarProduto } from "./dados/cardapio.js";
 const PEDIDO_MINIMO = 3000;
 // Soma preço vezes quantidade, prato por prato
 function calcularSubtotal(precos, qtds) {
@@ -14,7 +14,10 @@ function calcularSubtotal(precos, qtds) {
 }
 // Soma os itens do pedido: [{ id, qtd }, ...], com o preço do cardápio
 function subtotalDosItens(itens) {
-return itens.reduce((soma, item) => soma + buscarProduto(item.id).preco * item.qtd, 0);
+  return itens.reduce(
+    (soma, item) => soma + buscarProduto(item.id).preco * item.qtd,
+    0,
+  );
 }
 
 // Taxa de entrega pelo bairro; 0 quer dizer que não entregamos lá
@@ -67,12 +70,12 @@ function calcularTotal(pedido) {
 }
 
 export {
-calcularSubtotal,
-subtotalDosItens,
-calcularTaxa,
-calcularDesconto,
-dentroDoHorario,
-motivoDaRecusa,
-calcularTotal,
-PEDIDO_MINIMO,
+  calcularSubtotal,
+  subtotalDosItens,
+  calcularTaxa,
+  calcularDesconto,
+  dentroDoHorario,
+  motivoDaRecusa,
+  calcularTotal,
+  PEDIDO_MINIMO,
 };
