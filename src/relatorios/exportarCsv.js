@@ -21,7 +21,7 @@ const dia = d.toLocaleDateString("pt-BR");
 const hora = d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
 return `${dia} ${hora}`;
 }
-// 4600 vira 46,00 (vírgula: o Excel em português lê como número).
+// 4600 vira 46,00 (vírgula: o Excel em português lê como número)
 function reaisCsv(centavos) {
 return (centavos / 100).toFixed(2).replace(".", ",");
 }
