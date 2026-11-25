@@ -27,9 +27,8 @@ export async function salvar(dados) {
     (maior, pedido) => Math.max(maior, pedido.id),
     0,
   );
-  const novo = { id: maiorId + 1, ...dados };
-  pedidos.push(novo);
-  await mkdir(PASTA, { recursive: true });
-  await writeFile(ARQUIVO, JSON.stringify(pedidos, null, 2), "utf-8");
-  return novo;
-}
+  const novo = {
+id: maiorId + 1,
+criadoEm: new Date().toISOString(),
+status: "recebido",
+...dados,}};
