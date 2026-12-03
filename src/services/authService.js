@@ -1,0 +1,47 @@
+// src/services/authService.js - cadastro e login, sem req e sem res
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
+import * as repositorio from "../repositories/usuarioArquivoRepository.js";
+import { SEGREDO_JWT, VALIDADE_TOKEN } from "../config/auth.js";
+import { ErroValidacao, ErroNaoAutenticado } from "../erros.js";
+const CUSTO = 10; // 2 elevado a 10 voltas no bcrypt
+// A senhaHash nunca sai da API
+function semSenha({ senhaHash, ...usuario }) {
+return usuario;
+}
+// Cria a conta: sempre com perfil cliente, a senha vira hash
+export async function cadastrar({ nome, email, telefone, senha }) {
+if (!nome || !email) {
+throw new ErroValidacao("informe nome e e-mail");
+}
+if (typeof senha !== "string" || senha.length < 8) {
+throw new ErroValidacao("a senha precisa de pelo menos 8 caracteres");
+}
+if (await repositorio.buscarPorEmail(email)) {
+throw new ErroValidacao("e-mail já cadastrado");
+}
+const senhaHash = await bcrypt.hash(senha, CUSTO);
+const usuario = await repositorio.salvar({ nome, email, telefone, senhaHash, perfil:
+"cliente" });
+return semSenha(usuario);
+}
+// Confere e-mail e senha e devolve o token
+export async function entrar({ email, senha }) {
+const usuario = await repositorio.buscarPorEmail(email);
+const confere = usuario && (await bcrypt.compare(String(senha), usuario.senhaHash));
+if (!confere) {
+throw new ErroNaoAutenticado("e-mail ou senha inválidos"); // não diz qual dos dois
+}
+const dados = { id: usuario.id, perfil: usuario.perfil };
+const token = jwt.sign(dados, SEGREDO_JWT, { expiresIn: VALIDADE_TOKEN });
+return { token };
+}
+
+// Os dados de quem está logado, sem a senha
+export async function buscarUsuario(id) {
+const usuario = await repositorio.buscarPorId(id);
+if (!usuario) {
+throw new ErroNaoAutenticado("usuário não existe mais");
+}
+return semSenha(usuario);
+}
