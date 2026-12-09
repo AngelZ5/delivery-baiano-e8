@@ -8,7 +8,7 @@ console.log("conectou no banco", rows[0].banco, "às", rows[0].agora.toLocaleStr
 
 const tabelas = await pool.query(
 "SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' ORDER BY 1"
-);s
+);
 console.log("tabelas:", tabelas.rows.map((t) => t.table_name).join(", ") || "nenhuma");
 } catch (erro) {
 console.log("não conectou:", erro.message || erro.code);
