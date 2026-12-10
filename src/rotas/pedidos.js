@@ -1,11 +1,16 @@
-// src/rotas/pedidos.js - fazer, ver e acompanhar pedidos
+// src/rotas/pedidos.js - o mapa, com quem pode cada rota (docs/matriz-permissoes.md)
 import { Router } from "express";
-import Produto from "../models/Produto.js";
-import Pedido from "../models/Pedido.js";
-import { buscarProduto } from "../dados/cardapio.js";
-import * as repositorio from "../repositories/pedidoArquivoRepository.js";
-import { ErroValidacao, ErroNaoEncontrado } from "../erros.js";
+import * as controller from "../controllers/pedidoController.js";
+import { autenticar } from "../middlewares/autenticar.js";
+import { autorizar } from "../middlewares/autorizar.js";
+import { validarPedido } from "../middlewares/validar.js";
 const rotas = Router();
+const cozinhaOuAdmin = autorizar("cozinha", "admin");
+rotas.post("/pedidos", autenticar, autorizar("cliente"), validarPedido, controller.criar);
+rotas.get("/pedidos", autenticar, cozinhaOuAdmin, controller.fila);
+rotas.get("/pedidos/meus", autenticar, autorizar("cliente"), controller.meus); // antes do id:
+rotas.get("/pedidos/:id", autenticar, controller.buscar); // o service confere o dono
+rotas.patch("/pedidos/:id/status", autenticar, cozinhaOuAdmin, controller.mudarStatus);
 // O prato do cardápio vira um Produto, que sabe conferir o estoque
 function produtoDoCardapio(id) {
     const dados = buscarProduto(Number(id));
