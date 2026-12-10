@@ -9,6 +9,9 @@ import {
   ErroSemPermissao,
 } from "./erros.js";
 import rotasPedidos from "./rotas/pedidos.js";
+import rotasAuth from "./rotas/auth.js";
+import rotasRelatorios from "./rotas/relatorios.js";
+import { ErroValidacao, ErroNaoEncontrado, ErroNaoAutenticado } from "./erros.js";
 
 const app = express();
 // 1. O log: toda requisição passa aqui primeiro
@@ -22,6 +25,8 @@ app.use(express.json());
 app.use(express.static(path.join(import.meta.dirname, "..", "public")));
 // 4. As rotas
 app.use(rotasProdutos);
+app.use(rotasAuth);
+app.use(rotasRelatorios);
 app.use(rotasPedidos);
 // 5. Nenhuma rota atendeu: 404
 app.use((req, res) => {
