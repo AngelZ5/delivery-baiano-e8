@@ -2,8 +2,14 @@
 import express from "express";
 import path from "node:path";
 import rotasProdutos from "./rotas/produtos.js";
-import { ErroValidacao, ErroNaoEncontrado } from "./erros.js";
-import rotasPedidos from "./rotas/pedidos.js";  
+import {
+  ErroValidacao,
+  ErroNaoEncontrado,
+  ErroNaoAutenticado,
+  ErroSemPermissao,
+} from "./erros.js";
+import rotasPedidos from "./rotas/pedidos.js";
+
 const app = express();
 // 1. O log: toda requisição passa aqui primeiro
 app.use((req, res, next) => {
@@ -33,6 +39,11 @@ app.use((erro, req, res, next) => {
   }
   if (erro.type === "entity.parse.failed") {
     return res.status(400).json({ erro: "o corpo não é um JSON válido" });
+  }
+
+  //adicionar bloco 401 acima desse
+  if (erro instanceof ErroSemPermissao) {
+    return res.status(403).json({ erro: erro.message });
   }
   console.error(erro); // o detalhe fica só no terminal
   res.status(500).json({ erro: "erro interno, tente de novo em instantes" });
