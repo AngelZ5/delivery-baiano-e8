@@ -52,7 +52,6 @@ Para listar os pedidos gravados:
 
 ## Testes manuais (Aula 14)
 
-<<<<<<< Updated upstream
 | #   | O que fiz                                                        | Esperado                             | Deu certo?     |
 | --- | ---------------------------------------------------------------- | ------------------------------------ | -------------- |
 | 1   | Apaguei a pasta data e rodei node src/listar-pedidos.js          | 0 pedido(s) no arquivo               | sim, deu certo |
@@ -84,7 +83,6 @@ Pelo psql (SQL Shell, no Windows), as barras do caminho são `/`:
 
 ## Configuração (.env)
 
-=======
 | # | O que fiz | Esperado | Deu certo? |
 |---|---|---|---|
 | 1 | Apaguei a pasta data e rodei node src/listar-pedidos.js | 0 pedido(s) no arquivo | sim, deu certo|
@@ -94,14 +92,10 @@ Pelo psql (SQL Shell, no Windows), as barras do caminho são `/`:
 | 5 | Busquei o pedido 99 | O pedido 99 não existe | |
 
 ## Configuração (.env)
->>>>>>> Stashed changes
+
 O segredo que assina o token do login fica no `.env`, que não vai para o Git.
 Na primeira vez, em cada máquina, na pasta do repositório:
 cp .env.example .env
 node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
-Cole o resultado no `JWT_SEGREDO` do `.env`. Sem o `.env`, o servidor não liga e avisa o
-<<<<<<< Updated upstream
-que falta.
-=======
-que falta.
->>>>>>> Stashed changes
+Cole o resultado no `JWT_SEGREDO` do `.env`. Sem o `.env`, o servidor não liga e avisa o que falta.
+
