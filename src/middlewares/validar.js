@@ -2,8 +2,7 @@
 // Lista de permitidos: o que não tem o formato certo não passa.
 // Depois de conferir, o req.body fica só com os campos conhecidos, já limpos.
 import { ErroValidacao, ErroNaoAutenticado } from "../erros.js";
-const NOME = /^[\p{L} '.-]{2,80}$/u; // letras (com acento), espaço, apóstrofo, ponto e
-hífen;
+const NOME = /^[\p{L} '.-]{2,80}$/u; // letras (com acento), espaço, apóstrofo, ponto e hífen;
 const EMAIL = /^[\w.+-]{1,64}@[\w-]+(\.[\w-]+)+$/;
 const TELEFONE = /^\d{10,11}$/; // DDD e número, só dígitos
 // Texto sem espaço nas pontas; o que não é texto vira ""
