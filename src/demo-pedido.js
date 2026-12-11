@@ -1,7 +1,7 @@
 // src/demo-pedido.js - monta pedidos com as classes Produto e Pedido
 // Rodar na pasta do repositório: node src/demo-pedido.js
 
-import  Produto  from "./models/Produto.js";
+import Produto from "./models/Produto.js";
 import Pedido from "./models/Pedido.js";
 
 const reais = new Intl.NumberFormat("pt-BR", {

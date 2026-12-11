@@ -56,7 +56,7 @@ export default class Pedido {
     return subtotal - desconto + regras.calcularTaxa(this.bairro);
   }
 
-    // Total: itens, menos o desconto, mais a taxa. Valida antes.
+  // Total: itens, menos o desconto, mais a taxa. Valida antes.
   total() {
     this.validar();
     const subtotal = this.subtotal();

@@ -16,7 +16,7 @@ const PEDIDO_MINIMO = 3000;
 // O pedido do cliente
 const itens = [
   { nome: "Acarajé", precoCentavos: 1200, quantidade: 2 },
-  { nome: "Cocada", precoCentavos: 600, quantidade: 1 }
+  { nome: "Cocada", precoCentavos: 600, quantidade: 1 },
 ];
 const bairro = "Barra";
 const cupom = "PRIMEIRA10";
@@ -40,11 +40,11 @@ if (bairro === "Rio Vermelho") {
   taxaEntrega = 900;
 }
 
-// 3. Desconto do cupom 
-//@dalvitoria: A variavel desconto no código estava incluindo a taxa de entrega, foi alterada para considerar apenas o subtotal  
+// 3. Desconto do cupom
+//@dalvitoria: A variavel desconto no código estava incluindo a taxa de entrega, foi alterada para considerar apenas o subtotal
 let desconto = 0;
 if (cupom === "PRIMEIRA10") {
-  desconto = subtotal * 10 / 100;
+  desconto = (subtotal * 10) / 100;
 }
 
 // 4. Total do pedido
