@@ -8,8 +8,6 @@
     "dev": "node --watch src/demo-pedido.js",
     "test": "node src/testar-regras.js && node src/testar-cardapio.js",
     "api": "node --watch src/server.js",
-    "docker:up": "docker compose up -d --build",
-    "docker:down": "docker compose down"
   },
   "repository": {
     "type": "git",
