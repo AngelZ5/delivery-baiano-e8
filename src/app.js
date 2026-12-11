@@ -46,13 +46,13 @@ app.use((erro, req, res, next) => {
     return res.status(400).json({ erro: "o corpo não é um JSON válido" });
   }
 
-  //adicionar bloco 401 acima desse
+  if (erro instanceof ErroNaoAutenticado) {
+    return res.status(401).json({ erro: erro.message });
+  }
+
   if (erro instanceof ErroSemPermissao) {
     return res.status(403).json({ erro: erro.message });
   }
-  if (erro instanceof ErroNaoAutenticado) {
-return res.status(401).json({ erro: erro.message });
-}
   console.error(erro); // o detalhe fica só no terminal
   res.status(500).json({ erro: "erro interno, tente de novo em instantes" });
 });

@@ -2,17 +2,19 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import * as repositorio from "../repositories/usuarioArquivoRepository.js";
+import * as pedidoRepositorio from "../repositories/pedidoArquivoRepository.js";
 import { SEGREDO_JWT, VALIDADE_TOKEN } from "../config/auth.js";
 import { ErroValidacao, ErroNaoAutenticado } from "../erros.js";
 const CUSTO = 10; // 2 elevado a 10 voltas no bcrypt
 const PERFIS = ["cliente", "cozinha", "admin"];
+const VERSAO_AVISO = "2026-12-04"; // muda quando o texto do public/privacidade.html mudar
 // A senhaHash nunca sai da API
 function semSenha({ senhaHash, ...usuario }) {
   return usuario;
 }
 // Cria a conta: sempre com perfil cliente, a senha vira hash
 export async function cadastrar(
-  { nome, email, telefone, senha },
+  { nome, email, telefone, senha, aceitouPrivacidade },
   perfil = "cliente",
 ) {
   if (!PERFIS.includes(perfil)) {
@@ -25,12 +27,16 @@ export async function cadastrar(
     throw new ErroValidacao("e-mail já cadastrado");
   }
   const senhaHash = await bcrypt.hash(senha, CUSTO);
+  const consentimento = aceitouPrivacidade
+    ? { versao: VERSAO_AVISO, em: new Date().toISOString() }
+    : null;
   const usuario = await repositorio.salvar({
     nome,
     email,
     telefone,
     senhaHash,
     perfil,
+    consentimento,
   });
   return semSenha(usuario);
 }
@@ -50,8 +56,17 @@ export async function entrar({ email, senha }) {
 // Os dados de quem está logado, sem a senha
 export async function buscarUsuario(id) {
   const usuario = await repositorio.buscarPorId(id);
-  if (!usuario) {
+  if (!usuario || usuario.removidoEm) {
     throw new ErroNaoAutenticado("usuário não existe mais");
   }
   return semSenha(usuario);
+}
+// LGPD: o cliente exclui a própria conta. Os dados pessoais somem;
+// os pedidos ficam, sem o nome, para as contas do mês
+export async function excluirConta(id) {
+await buscarUsuario(id); // conta que não existe ou já foi excluída: 401
+await repositorio.anonimizar(id);
+const pedidosAnonimizados = await pedidoRepositorio.anonimizarCliente(id);
+return { mensagem: "conta excluída: seus dados pessoais foram apagados",
+pedidosAnonimizados };
 }
