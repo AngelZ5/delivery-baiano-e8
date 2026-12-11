@@ -15,9 +15,13 @@ console.log("bcrypt 2:", hash2);
 console.log("senha certa confere?", await bcrypt.compare("acaraje123", hash1));
 console.log("senha errada confere?", await bcrypt.compare("acaraje124", hash1));
 // 3. JWT: assina com o segredo, e qualquer um lê o meio
-const token = jwt.sign({ id: 1, perfil: "cliente" }, "segredo-da-aula", { expiresIn: "2h"
+const token = jwt.sign({ id: 1, perfil: "cliente" }, "segredo-da-aula", {
+  expiresIn: "2h",
 });
 console.log("\ntoken:", token);
 const meio = token.split(".")[1];
-console.log("o meio, sem o segredo:", Buffer.from(meio, "base64url").toString());
+console.log(
+  "o meio, sem o segredo:",
+  Buffer.from(meio, "base64url").toString(),
+);
 console.log("verify com o segredo:", jwt.verify(token, "segredo-da-aula"));
