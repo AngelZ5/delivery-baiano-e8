@@ -11,7 +11,6 @@ import {
 import rotasPedidos from "./rotas/pedidos.js";
 import rotasAuth from "./rotas/auth.js";
 import rotasRelatorios from "./rotas/relatorios.js";
-import { ErroValidacao, ErroNaoEncontrado, ErroNaoAutenticado } from "./erros.js";
 
 const app = express();
 // 1. O log: toda requisição passa aqui primeiro
