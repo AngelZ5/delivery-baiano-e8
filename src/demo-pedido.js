@@ -16,7 +16,7 @@ const caruru = new Produto(3, "Caruru", 2800, 15);
 const bobo = new Produto(4, "Bobo de camarão", 6000, 0, false); // Mantido indisponível para o teste de erro
 const vatapa = new Produto(5, "Vatapá", 3000, 15);
 const cocada = new Produto(6, "Cocada", 700, 40);
-const moquecaBaiana = new Produto(7, "Moqueca Baiana", 6200, 10);
+const moquecaBaiana = new Produto(7, "Moqueca Baiana", 6500, 10);
 
 const pedido1 = new Pedido("Barra", 12);
 pedido1.adicionarItem(acaraje, 2); // 2 x R$ 25,00 = R$ 50,00
