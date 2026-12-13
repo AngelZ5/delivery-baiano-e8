@@ -1,9 +1,27 @@
 # Changelog
 
-## v1.1.0 - 12/12/2026
+## v1.1.0 - 13/12/2026
+
+### Adicionado
+- GET /saude: a versão no ar e se o banco responde (teste de fumaça)
+- npm run backup e npm run restaurar: cópia do banco e teste de restauração
+- Usuários e pedidos gravando no Supabase (usuarioPgRepository e pedidoPgRepository)
+- DELETE /auth/conta: o cliente exclui a própria conta (LGPD)
+- Testes da API em tests/api.test.js (npm test)
+
+### Corrigido
+- A API não ligava: app.use(auditar) vinha antes do app existir
+- db/supabase.sql: o status 'em preparo' estava quebrado em duas linhas e o banco recusava
+- src/testar-banco.js com o código repetido (erro de sintaxe)
+- O cadastro agora exige e grava o aceite do aviso de privacidade
+- src/rotas/pedidos.js sem o código antigo que tinha sobrado
+
+### Alterado
+- backups/ e nginx/certs/ fora do Git; backups/ fora da imagem do Docker (LGPD)
+
+## v1.0.0 - 10/12/2026
 
 - Publicação com Docker: API e Nginx com HTTPS
-- Usuários e pedidos no Supabase
 - Preços do cardápio corrigidos para bater com o cardápio do site
 
 ## Sprint 4 - Publicação e integrações
