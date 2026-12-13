@@ -17,7 +17,7 @@ criado_em timestamptz NOT NULL DEFAULT now(),
 removido_em timestamptz
 );
 -- O pedido, no nome de quem fez. Os itens vão juntos, em JSON:
--- [{ "id": 3, "nome": "Moqueca de peixe", "qtd": 1, "precoUnitario": 4200 }]
+-- [{ "id": 7, "nome": "Moqueca Baiana", "qtd": 1, "precoUnitario": 6500 }]
 CREATE TABLE pedidos (
 id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 usuario_id integer NOT NULL REFERENCES usuarios (id),

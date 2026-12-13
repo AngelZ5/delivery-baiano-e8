@@ -7,9 +7,9 @@ const reais = new Intl.NumberFormat("pt-BR", {
   style: "currency",
   currency: "BRL",
 });
-const acaraje = new Produto(1, "Acarajé", 1200, 30);
-const abara = new Produto(2, "Abará", 1000, 20);
-const cocada = new Produto(6, "Cocada", 600, 40);
+const acaraje = new Produto(1, "Acarajé", 2500, 30);
+const abara = new Produto(2, "Abará", 2000, 20);
+const cocada = new Produto(6, "Cocada", 700, 40);
 const pedido = new Pedido("Barra", 12);
 pedido.adicionarItem(acaraje, 2);
 pedido.adicionarItem(abara, 1);
