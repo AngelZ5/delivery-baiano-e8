@@ -15,3 +15,9 @@ export async function eu(req, res) {
   const usuario = await servico.buscarUsuario(req.usuario.id);
   res.json(usuario);
 }
+//@AngelZ5 DELETE /auth/conta - o cliente exclui a própria conta (LGPD)
+export async function excluirConta(req, res) {
+  const resposta = await servico.excluirConta(req.usuario.id);
+  res.json(resposta);
+}
+

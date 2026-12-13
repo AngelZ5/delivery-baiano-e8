@@ -8,11 +8,10 @@ import {
   ErroNaoAutenticado,
   ErroSemPermissao,
 } from "./erros.js";
-// 1b. A auditoria: anota quem acessou conta, pedidos e relatórios
-app.use(auditar);
 import rotasPedidos from "./rotas/pedidos.js";
 import rotasAuth from "./rotas/auth.js";
 import rotasRelatorios from "./rotas/relatorios.js";
+import { auditar } from "./middlewares/auditar.js";
 
 const app = express();
 // 1. O log: toda requisição passa aqui primeiro
@@ -20,6 +19,8 @@ app.use((req, res, next) => {
   console.log(`${req.method} ${req.url}`);
   next();
 });
+// 1b. A auditoria: anota quem acessou conta, pedidos e relatórios
+app.use(auditar);
 // 2. O corpo em JSON vira objeto no req.body
 app.use(express.json());
 // 3. As páginas da pasta public: http://localhost:3000/ abre o index.html
