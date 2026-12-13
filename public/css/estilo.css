@@ -1,0 +1,139 @@
+/* public/css/estilo.css - a cara do Delivery da Dona Ju */
+/* 1. As cores e medidas da marca, num lugar só */
+:root {
+  --roxo: #6d28d9;
+  --roxo-escuro: #4c1d95;
+  --acai: #a855f7;
+  --dourado: #d97706;
+  --verde: #15803d;
+  --fundo: #faf3ea;
+  --cartao: #ffffff;
+  --texto: #221a12;
+  --suave: #7a6a5c;
+  --foco: #0e7490;
+  --raio: 14px;
+  --sombra: 0 6px 20px rgba(34, 26, 18, 0.10);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+
+/* 2. O topo e o menu */
+header {
+  background: linear-gradient(135deg, var(--roxo-escuro), var(--roxo));
+  color: #fff;
+  padding: 28px 16px;
+  text-align: center;
+}
+header h1 { margin: 0 0 4px; font-size: 2rem; }
+header p { margin: 0 0 16px; }
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+nav a {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+nav a:hover { background: #fff; color: var(--roxo-escuro); }
+main { max-width: 1000px; margin: 0 auto; padding: 24px 16px; }
+h2 { color: var(--roxo-escuro); border-left: 6px solid var(--dourado); padding-left: 10px; }
+
+/* 3. O cardápio em cartões */
+#cardapio ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+#cardapio li {
+  background: var(--cartao);
+  border-top: 5px solid var(--roxo);
+  border-radius: var(--raio);
+  padding: 18px;
+  box-shadow: var(--sombra);
+  transition: transform 0.2s;
+}
+#cardapio li:hover { transform: translateY(-4px); }
+#cardapio h3 { margin: 0 0 6px; }
+#cardapio li p:last-child strong { color: var(--verde); font-size: 1.3rem; }
+
+/* 4. As tabelas de preço */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--cartao);
+  box-shadow: var(--sombra);
+  margin-bottom: 24px;
+}
+caption { text-align: left; font-weight: 700; padding: 8px 0; }
+th { background: var(--roxo); color: #fff; text-align: left; }
+th, td { padding: 10px 14px; }
+tbody tr:nth-child(even) { background: #f3ecfa; }
+
+/* 5. O formulário do pedido */
+form { display: grid; gap: 16px; }
+fieldset {
+  border: 0;
+  background: var(--cartao);
+  border-radius: var(--raio);
+  padding: 18px;
+  box-shadow: var(--sombra);
+}
+legend { float: left; width: 100%; margin-bottom: 8px; font-weight: 700; color: var(--roxo-escuro); }
+label { display: block; font-weight: 600; margin-bottom: 4px; }
+input, select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #e8ddd0;
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+}
+input[type="number"] { max-width: 120px; }
+input:focus, select:focus, textarea:focus { border-color: var(--foco); outline: none; }
+button {
+  padding: 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--verde);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover { background: #166534; }
+footer { text-align: center; padding: 24px 16px; color: var(--suave); }
+
+/* 6. Tela grande: mais espaço no topo */
+@media (min-width: 768px) {
+  header { padding: 44px 16px; }
+  header h1 { font-size: 2.6rem; }
+}
+
+/* 7. Bônus B: modo escuro quando o celular ou o computador está no escuro */
+@media (prefers-color-scheme: dark) {
+  :root { --fundo: #171019; --cartao: #241b2b; --texto: #f3eaf7; --suave: #c4b3cc; }
+  tbody tr:nth-child(even) { background: #2e2338; }
+  input, select, textarea { background: #1c1420; color: var(--texto); border-color: #4a3a55; }
+  h2, legend { color: var(--acai); }
+  #cardapio li p:last-child strong { color: #86efac; }
+  nav a:hover { color: var(--roxo-escuro); }
+}
