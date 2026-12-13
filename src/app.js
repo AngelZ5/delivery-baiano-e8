@@ -8,6 +8,8 @@ import {
   ErroNaoAutenticado,
   ErroSemPermissao,
 } from "./erros.js";
+// 1b. A auditoria: anota quem acessou conta, pedidos e relatórios
+app.use(auditar);
 import rotasPedidos from "./rotas/pedidos.js";
 import rotasAuth from "./rotas/auth.js";
 import rotasRelatorios from "./rotas/relatorios.js";
