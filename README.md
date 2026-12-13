@@ -6,21 +6,18 @@ pedido, a cozinha atualiza o status e a administradora cuida do cardápio.
 ## Integrantes
 
 | Nome | Usuário no GitHub |
+| --- | --- |
 |Angel Silva de Santana|@AngelZ5|
 |Enzo Alberto Amparo Ferreira |@enzoalbertoamparoferreira |
-|Dalva Vitoria Gomes | @dalvitoria
-
-## Como rodar
-
-Precisa do Node.js 26.
+|Dalva Vitoria Gomes | @dalvitoria |
 
 ## Situação
 
-Sprint 1 - Cardápio no ar. Scrum Master: (Angel Santana)
+Sprint 4 - Delivery no ar, versão v1.1.0. Scrum Master: Angel Santana
 
 ## Como rodar
 
-Na pasta do repositório:
+Precisa do Node.js 22 ou mais novo. Na pasta do repositório:
 
     npm install
     npm start        # monta dois pedidos com as classes
@@ -52,13 +49,13 @@ Para listar os pedidos gravados:
 
 ## Testes manuais (Aula 14)
 
-| #   | O que fiz                                                        | Esperado                             | Deu certo?     |
-| --- | ---------------------------------------------------------------- | ------------------------------------ | -------------- |
-| 1   | Apaguei a pasta data e rodei node src/listar-pedidos.js          | 0 pedido(s) no arquivo               | sim, deu certo |
-| 2   | node src/salvar-pedido.js                                        | Pedido 1 gravado: 3 pratos, R$ 46,00 |                |
-| 3   | node src/salvar-pedido.js de novo                                | Pedido 2 gravado                     |                |
-| 4   | Fechei o terminal, abri outro e rodei node src/listar-pedidos.js | 2 pedido(s) no arquivo, #1 e #2      |                |
-| 5   | Busquei o pedido 99                                              | O pedido 99 não existe               |                |
+| # | O que fiz | Esperado | Deu certo? |
+| --- | --- | --- | --- |
+| 1 | Apaguei a pasta data e rodei node src/listar-pedidos.js | 0 pedido(s) no arquivo | sim |
+| 2 | node src/salvar-pedido.js | Pedido 1 gravado: 3 pratos, R$ 83,00 | sim |
+| 3 | node src/salvar-pedido.js de novo | Pedido 2 gravado | sim |
+| 4 | Fechei o terminal, abri outro e rodei node src/listar-pedidos.js | 2 pedido(s) no arquivo, #1 e #2 | sim |
+| 5 | Busquei o pedido 99 | O pedido 99 não existe | sim |
 
 ## Banco de dados (PostgreSQL)
 
@@ -81,15 +78,17 @@ Pelo psql (SQL Shell, no Windows), as barras do caminho são `/`:
     \i 'D:/projetos/delivery-baiano-e8/db/schema.sql'
     \i 'D:/projetos/delivery-baiano-e8/db/seed.sql'
 
-## Configuração (.env)
+## Banco de dados (Supabase)
 
-| # | O que fiz | Esperado | Deu certo? |
-|---|---|---|---|
-| 1 | Apaguei a pasta data e rodei node src/listar-pedidos.js | 0 pedido(s) no arquivo | sim, deu certo|
-| 2 | node src/salvar-pedido.js | Pedido 1 gravado: 3 pratos, R$ 46,00 | |
-| 3 | node src/salvar-pedido.js de novo | Pedido 2 gravado | |
-| 4 | Fechei o terminal, abri outro e rodei node src/listar-pedidos.js | 2 pedido(s) no arquivo, #1 e #2 | |
-| 5 | Busquei o pedido 99 | O pedido 99 não existe | |
+Desde a Sprint 3 a API grava usuários e pedidos no PostgreSQL do Supabase.
+
+1. No painel do Supabase: **SQL Editor** > New query > cole o `db/supabase.sql` > Run.
+   (O `seed.sql` é do banco local da Aula 17, não vai no Supabase.)
+2. **Connect** > **Session pooler**: copie a URI, troque `SENHA` pela senha do
+   banco e cole no `DATABASE_URL` do `.env` (o `.env` nunca vai para o Git).
+3. Para conferir a conexão: `node src/testar-banco.js`.
+4. Para conferir pedidos com dono: cadastre dois clientes pelo `POST /auth/cadastro`
+   e rode `node src/testar-servico.js`.
 
 ## Configuração (.env)
 
@@ -192,3 +191,13 @@ docker compose down --rmi all # se quiser apagar também as imagens baixadas
 ```
 
 Para recomeçar do zero, apague `data/` dentro do container (`docker compose exec api rm -rf data`) ou suba de novo depois de `docker compose down` — os pedidos e usuários ficam no `data/` do container, não no Postgres.
+
+
+## Saúde, backup e restauração (v1.1.0)
+
+    npm run api                      # depois abra http://localhost:3000/saude
+    npm run backup                   # grava backups/backup-AAAA-MM-DD-HHhMM.json
+    npm run restaurar -- backups/<arquivo>.json   # confere o backup sem mexer no banco
+
+A pasta `backups/` tem dados pessoais: nunca vai para o GitHub, o WhatsApp ou o Classroom.
+Os passos completos de implantação estão em `docs/runbook-implantacao.md`.

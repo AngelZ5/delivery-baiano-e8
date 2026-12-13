@@ -1,0 +1,8 @@
+id;nome;preco;estoque;ativo
+1;Acarajé;25,00;30;sim
+2;Abará;20,00;20;sim
+3;Moqueca Baiana;65,00;8;sim
+4;Bobó de camarão;60,00;0;não
+5;Vatapá;30,00;15;sim
+6;Cocada;7,00;40;sim
+7;Caruru;28,00;10;sim
