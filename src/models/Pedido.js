@@ -55,4 +55,35 @@ export default class Pedido {
     );
     return subtotal - desconto + regras.calcularTaxa(this.bairro);
   }
+
+  // Total: itens, menos o desconto, mais a taxa. Valida antes.
+  total() {
+    this.validar();
+    const subtotal = this.subtotal();
+    const desconto = regras.calcularDesconto(
+      subtotal,
+      this.cupom,
+      this.primeiraCompra,
+    );
+    return subtotal - desconto + regras.calcularTaxa(this.bairro);
+  }
+
+  // Transforma a instância da classe em um objeto simples para salvar no repositório
+  paraObjeto() {
+    const total = this.total(); // já chama this.validar() automaticamente
+    return {
+      bairro: this.bairro,
+      hora: this.hora,
+      cupom: this.cupom,
+      primeiraCompra: this.primeiraCompra,
+      criadoEm: this.criadoEm,
+      itens: this.#itens.map((item) => ({
+        produto: item.produto?.nome ?? item.produto,
+        qtd: item.qtd,
+        subtotal: item.subtotal(),
+      })),
+      subtotal: this.subtotal(),
+      total,
+    };
+  }
 }

@@ -1,0 +1,6 @@
+# o que NÃO entra na imagem
+node_modules
+.env
+data
+.git
+nginx/certs

@@ -2,8 +2,18 @@
 import express from "express";
 import path from "node:path";
 import rotasProdutos from "./rotas/produtos.js";
-import { ErroValidacao, ErroNaoEncontrado } from "./erros.js";
-import rotasPedidos from "./rotas/pedidos.js";  
+import {
+  ErroValidacao,
+  ErroNaoEncontrado,
+  ErroNaoAutenticado,
+  ErroSemPermissao,
+} from "./erros.js";
+// 1b. A auditoria: anota quem acessou conta, pedidos e relatórios
+app.use(auditar);
+import rotasPedidos from "./rotas/pedidos.js";
+import rotasAuth from "./rotas/auth.js";
+import rotasRelatorios from "./rotas/relatorios.js";
+
 const app = express();
 // 1. O log: toda requisição passa aqui primeiro
 app.use((req, res, next) => {
@@ -16,6 +26,8 @@ app.use(express.json());
 app.use(express.static(path.join(import.meta.dirname, "..", "public")));
 // 4. As rotas
 app.use(rotasProdutos);
+app.use(rotasAuth);
+app.use(rotasRelatorios);
 app.use(rotasPedidos);
 // 5. Nenhuma rota atendeu: 404
 app.use((req, res) => {
@@ -33,6 +45,14 @@ app.use((erro, req, res, next) => {
   }
   if (erro.type === "entity.parse.failed") {
     return res.status(400).json({ erro: "o corpo não é um JSON válido" });
+  }
+
+  if (erro instanceof ErroNaoAutenticado) {
+    return res.status(401).json({ erro: erro.message });
+  }
+
+  if (erro instanceof ErroSemPermissao) {
+    return res.status(403).json({ erro: erro.message });
   }
   console.error(erro); // o detalhe fica só no terminal
   res.status(500).json({ erro: "erro interno, tente de novo em instantes" });

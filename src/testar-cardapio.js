@@ -8,6 +8,6 @@ console.assert(
   buscarProduto(99) === undefined,
   "id que não existe devolve undefined",
 );
-console.assert(listarAtivos().length === 5, "5 produtos ativos hoje");
+console.assert(listarAtivos().length === 6, "6 produtos ativos hoje");
 console.log(listarAtivos().map((p) => p.nome));
 console.log("Fim. Se nenhum Assertion failed apareceu acima, tudo passou.");

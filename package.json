@@ -4,10 +4,12 @@
   "description": "",
   "main": "src/demo-pedido.js",
   "scripts": {
-    "start": "node demo-pedido.js",
+    "start": "node src/demo-pedido.js",
     "dev": "node --watch src/demo-pedido.js",
     "test": "node src/testar-regras.js && node src/testar-cardapio.js",
-    "api": "node --watch src/server.js"
+    "api": "node --watch src/server.js",
+    "docker:up": "docker compose up -d --build",
+    "docker:down": "docker compose down"
   },
   "repository": {
     "type": "git",
@@ -20,7 +22,10 @@
   },
   "homepage": "https://github.com/AngelZ5/delivery-baiano-e8#readme",
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "dayjs": "^1.11.23",
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1"
   }
 }
