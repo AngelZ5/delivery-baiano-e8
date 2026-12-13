@@ -43,6 +43,17 @@ export async function salvar(dados) {
   await writeFile(ARQUIVO, JSON.stringify(pedidos, null, 2), "utf-8");
   return novo;
 }
+// @AngelZ5 Criei a função para atualizar o status do pedido
+export async function atualizarStatus(id, status) {
+  const pedidos = await listar();
+  const pedido = pedidos.find((p) => p.id === id);
+  if (!pedido) {
+    return undefined;
+  }
+  pedido.status = status;
+  await writeFile(ARQUIVO, JSON.stringify(pedidos, null, 2), "utf-8");
+  return pedido;
+}
 // LGPD: tira o nome do cliente dos pedidos da conta. Valores, itens e bairro
 // ficam, porque a contadora precisa deles. Devolve quantos pedidos mudaram
 export async function anonimizarCliente(usuarioId) {
