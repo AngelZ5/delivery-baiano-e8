@@ -14,8 +14,7 @@ export function validarCadastro(req, res, next) {
   const corpo = req.body ?? {};
   const nome = texto(corpo.nome);
   const email = texto(corpo.email).toLowerCase();
-  const telefone = texto(corpo.telefone).replace(/[\s().-]/g, ""); // (71) 99999-0000 vira
-  71999990000;
+  const telefone = texto(corpo.telefone).replace(/[\s().-]/g, ""); // (71) 99999-0000 vira 71999990000
   if (!NOME.test(nome)) {
     throw new ErroValidacao("nome inválido: só letras, de 2 a 80");
   }
@@ -30,11 +29,15 @@ export function validarCadastro(req, res, next) {
       "a senha precisa ser um texto de até 72 caracteres",
     );
   }
+  if (corpo.aceitouPrivacidade !== true) {
+    throw new ErroValidacao("para criar a conta, aceite o aviso de privacidade");
+  }
   req.body = {
     nome,
     email,
     telefone: telefone || undefined,
     senha: corpo.senha,
+    aceitouPrivacidade: true,
   };
   next();
 }

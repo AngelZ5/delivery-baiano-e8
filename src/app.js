@@ -11,6 +11,7 @@ import {
 import rotasPedidos from "./rotas/pedidos.js";
 import rotasAuth from "./rotas/auth.js";
 import rotasRelatorios from "./rotas/relatorios.js";
+import rotasSaude from "./rotas/saude.js";
 import { auditar } from "./middlewares/auditar.js";
 
 const app = express();
@@ -26,6 +27,7 @@ app.use(express.json());
 // 3. As páginas da pasta public: http://localhost:3000/ abre o index.html
 app.use(express.static(path.join(import.meta.dirname, "..", "public")));
 // 4. As rotas
+app.use(rotasSaude);
 app.use(rotasProdutos);
 app.use(rotasAuth);
 app.use(rotasRelatorios);
