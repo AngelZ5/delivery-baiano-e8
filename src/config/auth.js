@@ -3,8 +3,7 @@
 try {
   process.loadEnvFile(); // lê o .env da pasta onde o node foi rodado
 } catch (erro) {
-  if (erro.code !== "ENOENT") throw erro; // sem .env: segue com o ambiente, como no
-  servidor;
+  if (erro.code !== "ENOENT") throw erro; // sem .env: segue com o ambiente, como no servidor
 }
 export const SEGREDO_JWT = process.env.JWT_SEGREDO;
 export const VALIDADE_TOKEN = process.env.JWT_VALIDADE ?? "2h";
