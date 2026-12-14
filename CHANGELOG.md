@@ -1,9 +1,22 @@
 # Changelog
 
-## v1.1.0 - 12/12/2026
+## v1.1.0 - 13/12/2026
+
+### Adicionado
+- GET /saude: a versão no ar e se o banco responde (teste de fumaça)
+- npm run backup e npm run restaurar: cópia do banco e teste de restauração
+- Testes da API e das regras em tests/ com node --test (npm test)
+
+### Corrigido
+- O cadastro agora exige e grava o aceite do aviso de privacidade (LGPD)
+- src/middlewares/validar.js sem a linha solta que tinha sobrado
+
+### Alterado
+- backups/ e nginx/certs/ fora do Git e da imagem do Docker (LGPD)
+
+## v1.0.0 - 12/12/2026
 
 - Publicação com Docker: API e Nginx com HTTPS
-- Usuários e pedidos no Supabase
 - Preços do cardápio corrigidos para bater com o cardápio do site
 
 ## Sprint 4 - Publicação e integrações
