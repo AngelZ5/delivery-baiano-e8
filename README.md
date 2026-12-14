@@ -131,7 +131,7 @@ O sistema sobe em dois containers: a **API** (Node/Express, porta 3000 interna) 
 
    - `JWT_SEGREDO`: um texto longo e aleatório (pode gerar com `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`);
    - `JWT_VALIDADE`: pode manter `2h`;
-   - `DATABASE_URL`: no painel do Supabase, botão **Connect** → **Session pooler**, copie a URI e troque `SENHA` pela senha do banco. Sem Supabase, qualquer valor serve para a API subir — ela grava os dados em `data/` dentro do container.
+   - `DATABASE_URL`: **obrigatória** — a rota `/saude` e os scripts de backup falam com o Supabase. No painel do Supabase, botão **Connect** → **Session pooler**, copie a URI e troque `SENHA` pela senha do banco. Antes, rode uma vez o `db/supabase.sql` no SQL Editor do Supabase.
 
 3. Crie a pasta dos certificados e gere o par autoassinado (Git Bash, na raiz do projeto):
 
@@ -177,7 +177,7 @@ curl.exe -k -s -X POST https://localhost:8443/auth/login \
 | D1 | `docker compose ps` | Implantação | `api` e `nginx` com status `Up` |
 | D2 | Abrir `https://localhost:8443` | HTTPS | Aviso de certificado autoassinado → cardápio da Dona Ju |
 | D3 | `curl.exe -k https://localhost:8443/produtos` | Cardápio (US01/US02) | JSON com os 6 pratos ativos; Bobó de camarão fora (sem estoque hoje) |
-| D4 | `curl.exe -k -X POST https://localhost:8443/auth/cadastro -H "Content-Type: application/json" -d '{"nome":"Maria Silva","email":"maria@teste.com","telefone":"71999990000","senha":"senha-segura-123"}'` | Cadastro + LGPD (US16) | `201` com o usuário criado **sem `senhaHash`** |
+| D4 | `curl.exe -k -X POST https://localhost:8443/auth/cadastro -H "Content-Type: application/json" -d '{"nome":"Maria Silva","email":"maria@teste.com","telefone":"71999990000","senha":"senha-segura-123","aceitouPrivacidade":true}'` | Cadastro + LGPD (US16) | `201` com o usuário criado **sem `senhaHash`** e com o aceite gravado |
 | D5 | `curl.exe -k -X POST https://localhost:8443/auth/login -H "Content-Type: application/json" -d '{"email":"maria@teste.com","senha":"senha-segura-123"}'` | Login (US18) | `{"token":"..."}` — o JWT usado nos próximos passos |
 | D6 | `curl.exe -k -X POST https://localhost:8443/pedidos -H "Content-Type: application/json" -H "Authorization: Bearer TOKEN" -d '{"cliente":"Maria Silva","bairro":"Barra","hora":12,"itens":[{"id":1,"qtd":2},{"id":6,"qtd":1}]}'` | Pedido com total (US03–US10) | `201` com `subtotal`, `total` em centavos (itens − desconto + taxa) |
 | D7 | `curl.exe -k https://localhost:8443/pedidos` (sem token) e de novo com token de **cliente** | Segurança | `401` sem token; `403` com perfil errado |
