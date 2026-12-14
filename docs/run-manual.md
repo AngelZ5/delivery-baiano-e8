@@ -17,8 +17,8 @@ Faça tudo isso antes da equipe ser chamada. Os 3 minutos de "subir o sistema"
 da apresentação são só para `docker compose up` + abrir o navegador.
 
 - [ ] `git clone https://github.com/AngelZ5/delivery-baiano-e8.git && cd delivery-baiano-e8`
-- [ ] `git checkout v1.0.0` (tag da apresentação — criar antes)
-- [ ] `cp .env.example .env` → preencher `JWT_SEGREDO` (aleatório) — `DATABASE_URL` pode ficar
+- [ ] `git checkout v1.1.0` (tag da apresentação — criar depois do merge do `feat/saude`)
+- [ ] `cp .env.example .env` → preencher `JWT_SEGREDO` (aleatório) e `DATABASE_URL` (**obrigatória**: a rota `/saude` e os scripts de backup falam com o Supabase)
 - [ ] Certificado (uma vez só, se a pasta `nginx/certs/` não existir):
   ```bash
   mkdir -p nginx/certs
@@ -27,6 +27,7 @@ da apresentação são só para `docker compose up` + abrir o navegador.
   ```
 - [ ] `docker compose up -d --build` → `docker compose ps` tem que mostrar `api` e `nginx` **Up**
 - [ ] `docker compose logs api` → procurar `Delivery no ar: http://localhost:3000`
+- [ ] `curl.exe -k https://localhost:8443/saude` → `{"status":"ok","versao":"1.1.0","banco":"ok",...}`
 - [ ] `curl.exe -k https://localhost:8443/produtos` → 6 pratos
 - [ ] **Criar os 4 usuários de teste** (os dados ficam em `data/` do container — somem se o container for recriado):
   ```bash
@@ -223,7 +224,7 @@ curl.exe -k https://localhost:8443/relatorios/pedidos.csv -H "Authorization: Bea
 
 ## Checklist final (véspera)
 
-- [ ] Tag `v1.0.0` criada na `main`
+- [ ] Tag `v1.1.0` criada na `main` (depois do merge do `feat/saude`)
 - [ ] Ensaio cronometrado ≤ 10 min
 - [ ] `npm test` verde
 - [ ] 4 usuários criados e 4 tokens `eyJ...` no terminal
