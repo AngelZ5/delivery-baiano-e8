@@ -1,13 +1,15 @@
 {
   "name": "delivery-baiano-e8",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "",
   "main": "src/demo-pedido.js",
   "scripts": {
     "start": "node src/demo-pedido.js",
     "dev": "node --watch src/demo-pedido.js",
-    "test": "node src/testar-regras.js && node src/testar-cardapio.js",
+    "test": "node --test",
     "api": "node --watch src/server.js",
+    "backup": "node src/backup.js",
+    "restaurar": "node src/restaurar-backup.js",
     "docker:up": "docker compose up -d --build",
     "docker:down": "docker compose down"
   },
