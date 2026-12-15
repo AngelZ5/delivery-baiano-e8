@@ -47,16 +47,16 @@ export async function salvar(dados) {
 // LGPD: tira da conta tudo o que identifica a pessoa. O id fica, porque os
 // pedidos apontam para ele. Não guarda cópia do original em lugar nenhum
 export async function anonimizar(id) {
-const usuarios = await listar();
-const usuario = usuarios.find((u) => u.id === id);
-if (!usuario) {
-return;
-}
-usuario.nome = "Cliente removido";
-usuario.email = null;
-usuario.telefone = null;
-delete usuario.senhaHash;
-delete usuario.consentimento;
-usuario.removidoEm = new Date().toISOString();
-await writeFile(ARQUIVO, JSON.stringify(usuarios, null, 2), "utf-8");
+  const usuarios = await listar();
+  const usuario = usuarios.find((u) => u.id === id);
+  if (!usuario) {
+    return;
+  }
+  usuario.nome = "Cliente removido";
+  usuario.email = null;
+  usuario.telefone = null;
+  delete usuario.senhaHash;
+  delete usuario.consentimento;
+  usuario.removidoEm = new Date().toISOString();
+  await writeFile(ARQUIVO, JSON.stringify(usuarios, null, 2), "utf-8");
 }
