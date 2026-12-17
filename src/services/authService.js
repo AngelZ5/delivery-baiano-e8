@@ -64,9 +64,9 @@ export async function buscarUsuario(id) {
 // LGPD: o cliente exclui a própria conta. Os dados pessoais somem;
 // os pedidos ficam, sem o nome, para as contas do mês
 export async function excluirConta(id) {
-await buscarUsuario(id); // conta que não existe ou já foi excluída: 401
-await repositorio.anonimizar(id);
-const pedidosAnonimizados = await pedidoRepositorio.anonimizarCliente(id);
-return { mensagem: "conta excluída: seus dados pessoais foram apagados",
-pedidosAnonimizados };
+  await buscarUsuario(id); // conta que não existe ou já foi excluída: 401
+  await repositorio.anonimizar(id);
+  const pedidosAnonimizados = await pedidoRepositorio.anonimizarCliente(id);
+  return { mensagem: "conta excluída: seus dados pessoais foram apagados",
+    pedidosAnonimizados };
 }
